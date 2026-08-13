@@ -1,0 +1,108 @@
+# ============================================================
+# AletheIA - Source registry with authority tiers
+#
+# tier A = official occupational dictionary -> weight 1.00 (primary source)
+# tier B = job board / labour market        -> weight 0.45 (validates trends only)
+# tier C = consultancy / specialised media  -> weight 0.25 (never a sole source)
+#
+# access:
+#   api    -> structured connector (best grounding, no scraping)
+#   search -> domain-restricted web search
+# ============================================================
+version: 1
+
+# Quality gate thresholds (see core/quality.py)
+thresholds:
+  min_items_per_dimension: 3          # below this -> "No se encontraron datos especificos"
+  min_confidence_item: 0.45           # items below this are dropped
+  min_confidence_tier_b_only: 0.60    # stricter bar when only tier B backs the item
+  fuzzy_quote_ratio: 0.88             # literal quote verification threshold (G3)
+  dedup_cosine: 0.90                  # semantic merge threshold (G6)
+  max_supervisor_iterations: 3        # reflection loop
+  max_job_ad_age_days: 365            # older ads do not count towards trends
+
+sources:
+  - id: onet
+    name: "O*NET OnLine"
+    tier: A
+    access: api
+    domains: ["onetonline.org", "services.onetcenter.org", "mynextmove.org"]
+    api_base: "https://services.onetcenter.org/ws"
+    notes: "Web Services API. Prefer the downloadable database (sources/onet_db.py): the API forbids personal use."
+    dimensions: [titulos_academicos, competencias_conductuales,
+                  competencias_tecnicas_conocimientos, funciones,
+                  responsabilidades, experiencia_laboral]
+
+  - id: esco
+    name: "ESCO - European Skills, Competences and Occupations"
+    tier: A
+    access: api
+    domains: ["esco.ec.europa.eu"]
+    api_base: "https://ec.europa.eu/esco/api"
+    notes: "Public API, no credentials. Natively separates knowledge from skill/competence, and essential from optional."
+    dimensions: [competencias_conductuales, competencias_tecnicas_conocimientos,
+                  funciones, titulos_academicos]
+
+  - id: ocupacol
+    name: "OcupaCol - Ministerio de Trabajo de Colombia"
+    tier: A
+    access: search
+    domains: ["ocupacol.mintrabajo.gov.co", "mintrabajo.gov.co"]
+    notes: "Clasificacion Unica de Ocupaciones (CUOC). Primary source for the Colombian context."
+    dimensions: [titulos_academicos, competencias_conductuales,
+                  competencias_tecnicas_conocimientos, funciones,
+                  responsabilidades, experiencia_laboral]
+
+  - id: sena
+    name: "SENA - Servicio Nacional de Aprendizaje"
+    tier: A
+    access: search
+    domains: ["sena.edu.co", "observatorio.sena.edu.co", "certificados.sena.edu.co"]
+    notes: "Sector competency standards (NSCL) and qualification catalogues."
+    dimensions: [titulos_academicos, competencias_tecnicas_conocimientos,
+                  funciones, experiencia_laboral]
+
+  - id: cinterfor
+    name: "OIT / Cinterfor"
+    tier: A
+    access: search
+    domains: ["oit.org", "ilo.org", "cinterfor.org"]
+    notes: "Qualification and competency frameworks for Latin America."
+    dimensions: [competencias_conductuales, competencias_tecnicas_conocimientos, funciones]
+
+  - id: linkedin
+    name: "LinkedIn Jobs"
+    tier: B
+    access: search
+    domains: ["linkedin.com", "es.linkedin.com", "co.linkedin.com"]
+    dimensions: [titulos_academicos, competencias_tecnicas_conocimientos,
+                  responsabilidades, experiencia_laboral]
+
+  - id: indeed
+    name: "Indeed"
+    tier: B
+    access: search
+    domains: ["indeed.com", "co.indeed.com", "mx.indeed.com", "es.indeed.com"]
+    dimensions: [titulos_academicos, competencias_tecnicas_conocimientos,
+                  responsabilidades, experiencia_laboral]
+
+  - id: computrabajo
+    name: "Computrabajo"
+    tier: B
+    access: search
+    domains: ["computrabajo.com", "co.computrabajo.com"]
+    dimensions: [titulos_academicos, experiencia_laboral, responsabilidades]
+
+  - id: elempleo
+    name: "elempleo.com"
+    tier: B
+    access: search
+    domains: ["elempleo.com"]
+    dimensions: [titulos_academicos, experiencia_laboral, responsabilidades]
+
+  - id: occmundial
+    name: "OCCMundial"
+    tier: B
+    access: search
+    domains: ["occ.com.mx"]
+    dimensions: [titulos_academicos, experiencia_laboral]

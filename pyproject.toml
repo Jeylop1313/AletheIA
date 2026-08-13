@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aletheia"
+version = "1.0.0"
+description = "Occupational architecture with grounded reasoning agents"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7", "requests>=2.32", "PyYAML>=6.0",
+    "openpyxl>=3.1", "beautifulsoup4>=4.12", "openai>=1.40", "pandas>=2.2",
+]
+
+[project.optional-dependencies]
+# Verifiers. Without them the G4 cascade jumps straight to the LLM judge
+# (more expensive) and G6 falls back to lexical similarity (less accurate).
+verifiers = ["sentence-transformers>=3.0", "transformers>=4.44", "torch>=2.3"]
+
+[project.scripts]
+aletheia = "aletheia.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

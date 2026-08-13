@@ -1,0 +1,108 @@
+# ============================================================
+# AletheIA - Internal form (extended Rothwell questionnaire)
+#
+# Single source of truth: both the HR handout and the parser read this file.
+# Change a question here and the two stay aligned.
+#
+# Question text stays Spanish — it is what respondents read.
+# `pattern` takes {n} for repeated groups (Responsabilidad 1..6).
+# Column matching is accent-, case- and whitespace-insensitive: Forms exports
+# change those details between runs and a strict match would silently drop a
+# whole dimension.
+# ============================================================
+version: 2
+
+# --- Identity --------------------------------------------------------
+# `pii` columns are read ONCE to derive the pseudonymous person_id and then
+# dropped. They never reach the store or a model.
+identity:
+  pii: ["Correo electronico", "Nombre", "Nombre Completo", "Numero de Cedula"]
+  role: "Cargo actual"
+  area: "Oficina"
+  tenure: "Cuanto tiempo lleva en el cargo"
+
+# --- Repeated blocks: item + 1-10 criticality ------------------------
+repeated_blocks:
+  - dimension: responsibilities
+    pattern: "Responsabilidad {n}"
+    rating_pattern: "Asigne de 1 a 10 que tan crucial es"
+    count: 6
+    subtype: responsibility
+
+  - dimension: job_functions
+    pattern: "Funcion {n}"
+    rating_pattern: "Asigne de 1 a 10 que tan crucial es"
+    count: 6
+    subtype: function
+
+  - dimension: technical_skills_knowledge
+    pattern: "Habilidad tecnica {n}"
+    rating_pattern: "Asigne de 1 a 10 que tan crucial es"
+    count: 6
+    subtype: skill
+
+  # --- New relative to the original questionnaire -------------------
+  - dimension: technical_skills_knowledge
+    pattern: "Conocimiento {n}"
+    rating_pattern: "Asigne de 1 a 10 que tan crucial es"
+    count: 4
+    subtype: knowledge
+
+  - dimension: academic_credentials
+    pattern: "Certificacion {n}"
+    count: 4
+    subtype: certification
+    enrich: true        # syllabus is looked up to derive competencies
+
+  - dimension: academic_credentials
+    pattern: "Curso {n}"
+    count: 4
+    subtype: course
+    enrich: true
+
+  - dimension: work_experience
+    pattern: "Experiencia laboral {n}"
+    count: 4
+    subtype: predecessor_role
+
+# --- Single fields ---------------------------------------------------
+single_fields:
+  - dimension: academic_credentials
+    column: "Nivel de estudios"
+    subtype: education_level
+
+  - dimension: academic_credentials
+    column: "Titulo obtenido"
+    subtype: degree
+
+  - dimension: work_experience
+    column: "Anos de experiencia total en el area"
+    subtype: years
+    numeric: true
+    unit: anos
+
+# --- Multi-select ----------------------------------------------------
+# Closed vocabulary: far cleaner than free text, and it makes G6 dedup
+# almost unnecessary in this dimension.
+multi_select:
+  - dimension: behavioral_competencies
+    column: "Seleccione las 4 habilidades blandas mas importantes"
+    subtype: behavioral_competency
+    separator: ";"
+    max_choices: 4
+    options:
+      - "Orientacion a los resultados"
+      - "Resolucion de problemas"
+      - "Comunicacion efectiva"
+      - "Liderazgo"
+      - "Gestion del tiempo"
+      - "Capacidad de coordinacion"
+      - "Toma de decisiones"
+      - "Trabajo en equipo"
+      - "Adaptabilidad"
+      - "Innovacion"
+      - "Integridad"
+      - "Calidad de trabajo"
+      - "Orientacion al cliente"
+      - "Pensamiento critico"
+      - "Aprendizaje continuo"

@@ -1,0 +1,79 @@
+# ============================================================
+# AletheIA - Target critical roles (phase 1)
+# aliases    : name variants used in the wild (improves search recall)
+# onet_hints : extra SOC codes to force into the crosswalk (search finds most on its own)
+# esco_hints : search terms for ESCO
+# ============================================================
+version: 1
+default_geo: ["co", "mx", "es", "us"]
+
+roles:
+  - id: ai_ml_research_scientist
+    name: "AI/ML Research Scientist"
+    aliases: ["Machine Learning Research Scientist", "Investigador en IA",
+            "Research Scientist Machine Learning", "Cientifico de Investigacion en IA"]
+    onet_hints: ["15-2051.00", "19-1099.00", "15-2051.01"]
+    esco_hints: ["data scientist", "research scientist", "machine learning"]
+
+  - id: post_training_alignment_engineer
+    name: "Post-Training & Alignment Engineer"
+    aliases: ["Alignment Engineer", "RLHF Engineer", "Post-training Engineer",
+            "Model Alignment Researcher", "Ingeniero de alineamiento de modelos"]
+    onet_hints: ["15-2051.00", "15-1252.00"]
+    esco_hints: ["machine learning engineer", "artificial intelligence engineer"]
+
+  - id: ai_infra_inference_engineer
+    name: "AI Infrastructure & Inference Engineer"
+    aliases: ["Inference Engineer", "ML Infrastructure Engineer", "GPU Infrastructure Engineer",
+            "Ingeniero de infraestructura de IA", "LLM Serving Engineer"]
+    onet_hints: ["15-1241.00", "15-1252.00", "15-1244.00"]
+    esco_hints: ["ICT system architect", "cloud engineer"]
+
+  - id: mlops_llmops_engineer
+    name: "MLOps / LLMOps Engineer"
+    aliases: ["MLOps Engineer", "LLMOps Engineer", "Machine Learning Operations Engineer",
+            "Ingeniero MLOps"]
+    onet_hints: ["15-1252.00", "15-1244.00", "15-1299.09"]
+    esco_hints: ["DevOps engineer", "machine learning engineer"]
+
+  - id: data_engineer_ia
+    name: "Data Engineer para IA"
+    aliases: ["AI Data Engineer", "Ingeniero de Datos para IA", "Data Engineer Machine Learning",
+            "Data Platform Engineer"]
+    onet_hints: ["15-2051.01", "15-1243.00", "15-1242.00"]
+    esco_hints: ["data engineer", "database designer", "data warehouse"]
+
+  - id: ai_product_manager
+    name: "AI Product Manager (AIPM)"
+    aliases: ["AI Product Manager", "Product Manager IA", "Gerente de Producto de IA",
+            "Technical Product Manager AI"]
+    onet_hints: ["11-2021.00", "13-1161.01", "11-3021.00"]
+    esco_hints: ["product manager", "ICT product manager"]
+
+  - id: agentic_systems_architect
+    name: "Agentic Systems Architect & Context Engineer"
+    aliases: ["Agentic AI Architect", "Context Engineer", "AI Agent Architect",
+            "Arquitecto de sistemas agenticos", "LLM Application Architect"]
+    onet_hints: ["15-1299.08", "15-1241.00", "15-1252.00"]
+    esco_hints: ["ICT system architect", "software architect"]
+
+  - id: applied_ai_fde
+    name: "Applied AI / Forward Deployed Engineer (FDE)"
+    aliases: ["Forward Deployed Engineer", "Applied AI Engineer", "Solutions Engineer AI",
+            "Ingeniero de IA aplicada", "Deployment Strategist"]
+    onet_hints: ["15-1252.00", "15-1299.09", "41-9031.00"]
+    esco_hints: ["software developer", "ICT consultant", "solution architect"]
+
+  - id: ai_safety_red_team
+    name: "AI Safety & Red Teaming Specialist"
+    aliases: ["AI Red Teamer", "AI Safety Engineer", "Especialista en seguridad de IA",
+            "Trust and Safety AI", "Adversarial ML Specialist"]
+    onet_hints: ["15-1212.00", "15-1299.05"]
+    esco_hints: ["ICT security specialist", "digital forensics expert"]
+
+  - id: chief_ai_officer
+    name: "Chief AI Officer (CAIO) / VP de IA"
+    aliases: ["Chief AI Officer", "VP of AI", "Director de Inteligencia Artificial",
+            "Head of AI", "VP Artificial Intelligence"]
+    onet_hints: ["11-1011.00", "11-3021.00", "11-9199.00"]
+    esco_hints: ["chief technology officer", "ICT manager"]

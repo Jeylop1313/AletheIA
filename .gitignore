@@ -1,0 +1,21 @@
+# O*NET data: downloaded, not versioned (large, own licence)
+data/onet_raw/*
+!data/onet_raw/README.txt
+
+# Internal data: personal information, never versioned
+data/internal_raw/*
+!data/internal_raw/README.txt
+
+# Generated outputs
+out/
+*.db
+
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/

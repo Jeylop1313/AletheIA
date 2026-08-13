@@ -1,0 +1,85 @@
+# ============================================================
+# AletheIA - Sources for the precedent layer (phase 3)
+#
+# Tiering here is NOT the tiering of phase 1. There the question was "what does
+# this occupation require"; here it is "what did a comparable organisation do,
+# and what happened". That reverses one rule: a single peer-reviewed
+# longitudinal study outweighs five agreeing blog posts. Weight comes from
+# source quality and study design, never from the count of agreeing sources.
+# ============================================================
+version: 1
+
+thresholds:
+  min_precedents: 2                # below this the search is incomplete
+  require_negative_case: true      # at least one failed case, or it is survivorship bias
+  min_structural_matches: 1        # at least one analogy that survives causal mapping
+  max_supervisor_iterations: 3
+  max_precedents_per_hypothesis: 8
+
+tiers:
+  # ---- Tier A: academic and scientific ------------------------------------
+  - id: academic
+    name: "Peer-reviewed literature"
+    weight: 1.00
+    kind: academic
+    domains: ["scholar.google.com", "jstor.org", "sciencedirect.com",
+              "springer.com", "wiley.com", "tandfonline.com", "sagepub.com",
+              "cambridge.org", "oup.com", "mitpress.mit.edu", "hbr.org",
+              "pubmed.ncbi.nlm.nih.gov", "arxiv.org", "ssrn.com",
+              "journals.aom.org", "informs.org", "repec.org", "scielo.org",
+              "redalyc.org"]
+    notes: >
+      Prefer longitudinal and case studies over cross-sectional work: a
+      precedent needs what happened NEXT, not what correlates today.
+
+  # ---- Tier A: institutional and governmental -----------------------------
+  - id: institutional
+    name: "International bodies and government agencies"
+    weight: 0.90
+    kind: institutional
+    domains: ["ilo.org", "oecd.org", "weforum.org", "worldbank.org",
+              "imf.org", "un.org", "ec.europa.eu", "cedefop.europa.eu",
+              "eurofound.europa.eu", "bls.gov", "dane.gov.co",
+              "mintrabajo.gov.co", "sena.edu.co", "cepal.org", "iadb.org"]
+    notes: >
+      Sector baselines and market direction. The WEF Global Skills Taxonomy
+      classifies 2,800+ granular skills with per-economy and per-industry
+      profiles, which makes it directly comparable with our own item level.
+
+  # ---- Tier B: consultancies ---------------------------------------------
+  - id: consultancy
+    name: "First-tier consultancies"
+    weight: 0.55
+    kind: institutional
+    domains: ["mckinsey.com", "bcg.com", "bain.com", "deloitte.com",
+              "pwc.com", "ey.com", "kpmg.com", "gartner.com", "forrester.com",
+              "accenture.com"]
+    notes: >
+      Useful for recent practice, but they publish what they sell. Never the
+      sole support for a precedent.
+
+  # ---- Tier B: domain authority (resolved per topic) ----------------------
+  - id: domain_authority
+    name: "Governing body of the field"
+    weight: 0.80
+    kind: domain_authority
+    domains: []      # resolved by the planner for each hypothesis
+    notes: >
+      For niche, industry, cultural or regulated topics: the governing body or
+      reference entity of that field. Its domain is not known in advance, so
+      the planner must identify it per hypothesis.
+
+# ---- Never cited --------------------------------------------------------
+# These are the natural result of searching "company X did Y" and the least
+# trustworthy. Excluded at retrieval, not at judgement.
+excluded_domains:
+  - "prnewswire.com"
+  - "businesswire.com"
+  - "globenewswire.com"
+  - "medium.com"
+  - "linkedin.com/pulse"
+excluded_patterns:
+  - "customer success story"
+  - "case study"          # when published by the vendor of the solution
+  - "press release"
+  - "sponsored content"
